@@ -1,0 +1,227 @@
+[
+  {
+    "id": "01_min_max",
+    "title": "Sensor range monitor",
+    "unit": "I",
+    "format": "n (1..1000), then n integer sensor readings.",
+    "sample": "8\n24 19 31 27 18 35 22 29",
+    "complexity": "Divide and conquer: O(n) time, O(log n) recursion stack.",
+    "note": ""
+  },
+  {
+    "id": "02_fractional_knapsack",
+    "title": "Divisible cargo loading",
+    "unit": "II",
+    "format": "n capacity; n lines: name weight value. n<=100; names have no spaces.",
+    "sample": "4 50\nGrain 10 60\nRice 20 100\nFlour 30 120\nSalt 15 45",
+    "complexity": "Greedy fractional knapsack; selection sort makes this version O(n^2) time and O(n) storage.",
+    "note": "Items must be divisible. This is different from 0/1 knapsack."
+  },
+  {
+    "id": "03_huffman",
+    "title": "Text compression demonstrator",
+    "unit": "II",
+    "format": "One complete line, including spaces, up to 10000 bytes.",
+    "sample": "BANANA BANDANA",
+    "complexity": "Huffman coding with array scans: O(L + k^2 + B) time, where B is the encoded output length.",
+    "note": "Prints bits as text, not a compressed binary file. Payload size excludes the codebook."
+  },
+  {
+    "id": "04_job_scheduling",
+    "title": "Deadline-based paid task planner",
+    "unit": "II",
+    "format": "n; n lines: name deadline profit. n<=100; every job takes one time slot.",
+    "sample": "5\nDesign 2 100\nReport 1 19\nFix 2 27\nReview 1 25\nBackup 3 15",
+    "complexity": "Greedy job scheduling with selection sort: O(n^2) time, O(n) storage.",
+    "note": "Single worker, unit-duration jobs, and nonnegative profits."
+  },
+  {
+    "id": "05_knapsack_dp",
+    "title": "Equipment packing with indivisible items",
+    "unit": "II",
+    "format": "n capacity; n lines: name integer_weight value. n<=100, capacity<=1000.",
+    "sample": "4 7\nCamera 1 1\nLaptop 3 4\nBattery 4 5\nRadio 5 7",
+    "complexity": "0/1 dynamic programming: O(nW) time and space; pseudo-polynomial in capacity W.",
+    "note": ""
+  },
+  {
+    "id": "06_tsp_dp",
+    "title": "Small delivery tour optimizer",
+    "unit": "II",
+    "format": "n (2..15); n x n directed cost matrix. Use -1 for missing edges. Depot is city 0.",
+    "sample": "4\n0 10 15 20\n10 0 35 25\n15 35 0 30\n20 25 30 0",
+    "complexity": "Memoized subset DP: O(n^2 2^n) time, O(n 2^n) space.",
+    "note": "Bit masks are explained in the source; they are needed to identify DP subsets efficiently."
+  },
+  {
+    "id": "07_matrix_chain",
+    "title": "Matrix computation cost planner",
+    "unit": "II",
+    "format": "n (1..100), then n+1 positive dimensions, each at most 100000.",
+    "sample": "4\n40 20 30 10 30",
+    "complexity": "Matrix-chain DP: O(n^3) time, O(n^2) space.",
+    "note": "Finds the multiplication order and operation count; does not multiply actual matrices."
+  },
+  {
+    "id": "08_lcs",
+    "title": "Document revision similarity",
+    "unit": "II",
+    "format": "Two complete lines, including spaces, each at most 1000 bytes.",
+    "sample": "ABCBDAB\nBDCABA",
+    "complexity": "LCS dynamic programming: O(nm) time and space.",
+    "note": "A subsequence may skip characters; it need not be a contiguous substring."
+  },
+  {
+    "id": "09_n_queens",
+    "title": "Nonattacking placement puzzle",
+    "unit": "III",
+    "format": "Board size n (1..12). Enter 8 for the syllabus 8-Queens problem.",
+    "sample": "8",
+    "complexity": "Backtracking with a simple earlier-row safety scan; exponential search, O(n) auxiliary space.",
+    "note": "This models the queen-placement constraint puzzle."
+  },
+  {
+    "id": "10_graph_coloring",
+    "title": "Conflict-free exam slot assignment",
+    "unit": "III",
+    "format": "n m slots (n<=20); m undirected exam-conflict edges u v.",
+    "sample": "5 6 3\n0 1\n0 2\n1 2\n1 3\n2 4\n3 4",
+    "complexity": "Graph-coloring backtracking: O(n k^n) conservative time bound, O(n^2) graph storage.",
+    "note": "Finds a valid assignment for the supplied slot count; does not minimize slots."
+  },
+  {
+    "id": "11_hamiltonian_cycle",
+    "title": "Visit-every-site inspection loop",
+    "unit": "III",
+    "format": "n m (3<=n<=12); m undirected road edges u v.",
+    "sample": "5 6\n0 1\n1 2\n2 3\n3 4\n4 0\n1 3",
+    "complexity": "Hamiltonian-cycle backtracking: O(n!) search time, O(n^2) graph storage.",
+    "note": "Finds a valid cycle, not a minimum-cost cycle."
+  },
+  {
+    "id": "12_knapsack_fifo_bb",
+    "title": "Budget selection using FIFO branch and bound",
+    "unit": "III",
+    "format": "n capacity; n lines: name positive_integer_weight value. n<=20; capacity<=1000000.",
+    "sample": "4 7\nCamera 1 1\nLaptop 3 4\nBattery 4 5\nRadio 5 7",
+    "complexity": "FIFO branch and bound with fractional upper bounds: exponential worst case; bounded array queue.",
+    "note": "Stops with an explicit error if 100000 live states are exceeded, rather than returning an unverified optimum."
+  },
+  {
+    "id": "13_tsp_lc_bb",
+    "title": "Delivery routing using least-cost branch and bound",
+    "unit": "III",
+    "format": "n (2..10); n x n directed nonnegative cost matrix, -1 for missing edges. Depot is 0.",
+    "sample": "4\n0 10 15 20\n10 0 35 25\n15 35 0 30\n20 25 30 0",
+    "complexity": "LC branch and bound; factorial search in the worst case. Selecting a live state scans the waiting array.",
+    "note": "At most 100000 live states. Hitting the limit reports an error, not an unverified optimum."
+  },
+  {
+    "id": "14_dfs",
+    "title": "Network reachability explorer",
+    "unit": "IV",
+    "format": "n m start (n<=100); m undirected edges u v.",
+    "sample": "7 5 0\n0 1\n0 2\n1 3\n2 4\n5 6",
+    "complexity": "Recursive DFS using an adjacency matrix: O(V^2 + E) time and O(V^2) storage.",
+    "note": ""
+  },
+  {
+    "id": "15_biconnected_components",
+    "title": "Network single-point failure analyzer",
+    "unit": "IV",
+    "format": "n m (n<=100, m<=1000); m undirected edges u v. Parallel edges allowed.",
+    "sample": "7 8\n0 1\n1 2\n2 0\n1 3\n3 4\n4 5\n5 3\n5 6",
+    "complexity": "Tarjan DFS low-link method with an edge stack; simple edge-list scans take O(VE + V) time.",
+    "note": "Prints vertex-biconnected blocks as edge lists; bridge edges are blocks of their own."
+  },
+  {
+    "id": "16_strongly_connected_components",
+    "title": "Mutually reachable service clusters",
+    "unit": "IV",
+    "format": "n m (n<=100); m directed edges u v.",
+    "sample": "6 7\n0 1\n1 2\n2 0\n2 3\n3 4\n4 3\n4 5",
+    "complexity": "Kosaraju two-pass DFS with adjacency matrices: O(V^2 + E) time, O(V^2) space.",
+    "note": ""
+  },
+  {
+    "id": "17_topological_sort",
+    "title": "Dependency-aware build planner",
+    "unit": "IV",
+    "format": "n m (n<=100); m directed edges prerequisite dependent.",
+    "sample": "6 6\n0 2\n1 2\n1 3\n2 4\n3 4\n4 5",
+    "complexity": "DFS topological sorting with an adjacency matrix: O(V^2 + E) time, O(V^2) space.",
+    "note": ""
+  },
+  {
+    "id": "18_dijkstra",
+    "title": "Nonnegative-cost route finder",
+    "unit": "IV",
+    "format": "n m source (n<=100); m directed edges from to nonnegative_cost.",
+    "sample": "5 7 0\n0 1 4\n0 2 1\n2 1 2\n1 3 1\n2 3 5\n3 4 3\n2 4 12",
+    "complexity": "Dijkstra with array-based minimum selection and an adjacency matrix: O(V^2 + E) time and O(V^2) space.",
+    "note": "Negative costs are rejected. For an undirected road, enter both directions."
+  },
+  {
+    "id": "19_bellman_ford",
+    "title": "Route costs with credits and negative edges",
+    "unit": "IV",
+    "format": "n m source (n<=100, m<=1000); m directed edges from to signed_cost.",
+    "sample": "5 8 0\n0 1 -1\n0 2 4\n1 2 3\n1 3 2\n1 4 2\n3 2 5\n3 1 1\n4 3 -3",
+    "complexity": "Bellman-Ford with array-based negative-cycle propagation: O(VE + V) time, O(V+E) storage.",
+    "note": ""
+  },
+  {
+    "id": "20_floyd_warshall",
+    "title": "All-pairs travel cost table",
+    "unit": "IV",
+    "format": "n m (n<=100); m directed edges from to signed_cost.",
+    "sample": "4 5\n0 1 5\n0 3 10\n1 2 3\n2 3 1\n3 1 -2",
+    "complexity": "Floyd-Warshall DP: O(V^3) time, O(V^2) storage.",
+    "note": "INF means unreachable; -INF means a negative cycle can be used on that source-to-destination route."
+  },
+  {
+    "id": "21_maximum_clique",
+    "title": "Find the largest fully compatible team",
+    "unit": "V",
+    "format": "n m (n<=25); m undirected compatibility edges u v.",
+    "sample": "6 8\n0 1\n0 2\n1 2\n1 3\n2 3\n3 4\n4 5\n3 5",
+    "complexity": "Exact include/exclude backtracking with a size bound: O(n 2^n) time upper bound, O(n^2) storage.",
+    "note": "Maximum clique is NP-hard. Its size-bounded decision version is NP-complete."
+  },
+  {
+    "id": "22_minimum_vertex_cover",
+    "title": "Minimum link-monitoring station placement",
+    "unit": "V",
+    "format": "n m (n<=25); m undirected network edges u v.",
+    "sample": "6 6\n0 1\n0 2\n1 3\n2 3\n3 4\n4 5",
+    "complexity": "Exact uncovered-edge branching: O((V+E) 2^V) conservative time bound, O(V+E) storage.",
+    "note": "Minimum vertex cover is NP-hard. Its size-bounded decision version is NP-complete."
+  },
+  {
+    "id": "23_clique_cover_reduction",
+    "title": "Clique-to-vertex-cover reduction builder",
+    "unit": "V",
+    "format": "n m k (n<=100, 0<=k<=n); m undirected edges. Produces a vertex-cover decision instance.",
+    "sample": "4 3 3\n0 1\n0 2\n1 2",
+    "complexity": "Polynomial clique-to-vertex-cover reduction: O(V^2 + E) time, O(V^2) storage.",
+    "note": "Transforms a problem instance; does not solve NP-complete problems in polynomial time."
+  },
+  {
+    "id": "24_complexity_lab",
+    "title": "Search performance and time-space trade-off lab",
+    "unit": "I",
+    "format": "n target, followed by n integer values. n<=2000.",
+    "sample": "10 42\n15 42 7 99 3 27 60 18 42 5",
+    "complexity": "Linear search O(n); selection-sort preprocessing O(n^2); binary lookup O(log n).",
+    "note": "The average assumes a unique successful target position uniformly distributed over the array."
+  },
+  {
+    "id": "25_recurrence_lab",
+    "title": "Divide-and-conquer work estimator",
+    "unit": "I",
+    "format": "a b p depth: T(b^d)=a*T(b^(d-1))+(b^d)^p, T(1)=1. a<=16, 2<=b<=16, p<=8, depth<=20.",
+    "sample": "2 2 1 10",
+    "complexity": "Recursion-tree expansion and iterative evaluation: O(depth) arithmetic operations.",
+    "note": "Restricted to f(n)=n^p. The Master theorem does not apply to every recurrence."
+  }
+]

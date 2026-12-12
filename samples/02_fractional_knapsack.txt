@@ -1,0 +1,5 @@
+4 50
+Grain 10 60
+Rice 20 100
+Flour 30 120
+Salt 15 45

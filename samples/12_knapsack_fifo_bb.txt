@@ -1,0 +1,5 @@
+4 7
+Camera 1 1
+Laptop 3 4
+Battery 4 5
+Radio 5 7

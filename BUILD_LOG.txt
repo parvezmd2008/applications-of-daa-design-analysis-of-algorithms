@@ -1,0 +1,26 @@
+02_fractional_knapsack.cpp: OK
+01_min_max.cpp: OK
+04_job_scheduling.cpp: OK
+03_huffman.cpp: OK
+05_knapsack_dp.cpp: OK
+06_tsp_dp.cpp: OK
+07_matrix_chain.cpp: OK
+08_lcs.cpp: OK
+09_n_queens.cpp: OK
+10_graph_coloring.cpp: OK
+11_hamiltonian_cycle.cpp: OK
+12_knapsack_fifo_bb.cpp: OK
+14_dfs.cpp: OK
+15_biconnected_components.cpp: OK
+13_tsp_lc_bb.cpp: OK
+16_strongly_connected_components.cpp: OK
+17_topological_sort.cpp: OK
+18_dijkstra.cpp: OK
+19_bellman_ford.cpp: OK
+20_floyd_warshall.cpp: OK
+21_maximum_clique.cpp: OK
+22_minimum_vertex_cover.cpp: OK
+23_clique_cover_reduction.cpp: OK
+24_complexity_lab.cpp: OK
+25_recurrence_lab.cpp: OK
+Build failures: 0
